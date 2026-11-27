@@ -395,7 +395,7 @@ def check_answer(user_input: str, card: dict, direction: str) -> dict:
     }
 
 
-HTML_TEMPLATE = """<!doctype html>
+HTML_TEMPLATE = r"""<!doctype html>
 <html lang="ru">
 <head>
   <meta charset="utf-8">
