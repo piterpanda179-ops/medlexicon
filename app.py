@@ -142,6 +142,92 @@ MEDICAL_TERMS = [
     {"id": 128, "term": "thromb(os)", "meaning": "тромб, сгусток"},
 ]
 
+LEXICAL_TERMS = [
+    {"id": 1, "latin": "Phenolum, i n", "meaning": "фенол"},
+    {"id": 2, "latin": "purus, a, um", "meaning": "чистый"},
+    {"id": 3, "latin": "camphoratus, a, um", "meaning": "камфорный"},
+    {"id": 4, "latin": "oleum, i n", "meaning": "масло"},
+    {"id": 5, "latin": "tabuletta, ae f", "meaning": "таблетка"},
+    {"id": 6, "latin": "Analginum, i n", "meaning": "анальгин"},
+    {"id": 7, "latin": "dragee", "meaning": "драже"},
+    {"id": 8, "latin": "Aminazinum, i n", "meaning": "аминазин"},
+    {"id": 9, "latin": "acidum, i n", "meaning": "кислота"},
+    {"id": 10, "latin": "ascorbinicus, a, um", "meaning": "аскорбиновый"},
+    {"id": 11, "latin": "tinctura, ae f", "meaning": "настойка"},
+    {"id": 12, "latin": "Valeriana, ae f", "meaning": "валериана"},
+    {"id": 13, "latin": "Tanninum, i n", "meaning": "танин"},
+    {"id": 14, "latin": "Glycerinum, i n", "meaning": "глицерин"},
+    {"id": 15, "latin": "Iodum, i n", "meaning": "йод"},
+    {"id": 16, "latin": "Anaesthesinum, i n", "meaning": "анестезин"},
+    {"id": 17, "latin": "Zincum, i n", "meaning": "цинк"},
+    {"id": 18, "latin": "oxydum, i n", "meaning": "окись"},
+    {"id": 19, "latin": "Talcum, i n", "meaning": "тальк"},
+    {"id": 20, "latin": "unguentum, i n", "meaning": "мазь"},
+    {"id": 21, "latin": "Naphthalanum, i n", "meaning": "нафталан"},
+    {"id": 22, "latin": "pasta, ae f", "meaning": "паста"},
+    {"id": 23, "latin": "benzoas, atis m", "meaning": "бензоат"},
+    {"id": 24, "latin": "aqua, ae f", "meaning": "вода"},
+    {"id": 25, "latin": "destillatus, a, um", "meaning": "дистиллированный"},
+    {"id": 26, "latin": "Kalium, i n", "meaning": "калий"},
+    {"id": 27, "latin": "iodidum, i n", "meaning": "иодид"},
+    {"id": 28, "latin": "Mentha, ae f", "meaning": "мята"},
+    {"id": 29, "latin": "piperitus, a, um", "meaning": "перечный"},
+    {"id": 30, "latin": "Vitaminum, i n", "meaning": "витамин"},
+    {"id": 31, "latin": "Saccharum, i n", "meaning": "сахар"},
+    {"id": 32, "latin": "flos, oris m", "meaning": "цветок"},
+    {"id": 33, "latin": "Chamomilla, ae f", "meaning": "ромашка"},
+    {"id": 34, "latin": "pulvis, eris m", "meaning": "порошок"},
+    {"id": 35, "latin": "bolus, i f", "meaning": "глина"},
+    {"id": 36, "latin": "solutio, onis f", "meaning": "раствор"},
+    {"id": 37, "latin": "Novocainum, i n", "meaning": "новокаин"},
+    {"id": 38, "latin": "Adrenalinum, i n", "meaning": "адреналин"},
+    {"id": 39, "latin": "Atropinum, i n", "meaning": "атропин"},
+    {"id": 40, "latin": "Lidocainum, i n", "meaning": "лидокаин"},
+    {"id": 41, "latin": "Ephedrinum, i n", "meaning": "эфедрин"},
+    {"id": 42, "latin": "spirituosus, a, um", "meaning": "спиртовой"},
+    {"id": 43, "latin": "infusum, i n", "meaning": "настой"},
+    {"id": 44, "latin": "Ammonium, i n", "meaning": "аммоний"},
+    {"id": 45, "latin": "Chloroformium, i n", "meaning": "хлороформ"},
+    {"id": 46, "latin": "spiritus, us m", "meaning": "спирт"},
+    {"id": 47, "latin": "aethylicus, a, um", "meaning": "этиловый"},
+    {"id": 48, "latin": "aether, eris m", "meaning": "эфир"},
+    {"id": 49, "latin": "linimentum, i n", "meaning": "линимент"},
+    {"id": 50, "latin": "Synthomycinum, i n", "meaning": "синтомицин"},
+    {"id": 51, "latin": "tritus, a, um", "meaning": "тертый"},
+    {"id": 52, "latin": "ceratus, a, um", "meaning": "вощеный"},
+    {"id": 53, "latin": "salicylicus, a, um", "meaning": "салициловый"},
+    {"id": 54, "latin": "sulfur, uris n", "meaning": "сера"},
+    {"id": 55, "latin": "praecipitatus, a, um", "meaning": "осажденный"},
+    {"id": 56, "latin": "Amylum, i n", "meaning": "крахмал"},
+    {"id": 57, "latin": "Vaselinum, i n", "meaning": "вазелин"},
+    {"id": 58, "latin": "flavus, a, um", "meaning": "жёлтый"},
+    {"id": 59, "latin": "Hydrargyrum, i n", "meaning": "ртуть"},
+    {"id": 60, "latin": "Ichthyolum, i n", "meaning": "ихтиол"},
+    {"id": 61, "latin": "Tetracyclinum, i n", "meaning": "тетрациклин"},
+    {"id": 62, "latin": "Nystatinum, i n", "meaning": "нистатин"},
+    {"id": 63, "latin": "dilutus, a, um", "meaning": "разведённый"},
+    {"id": 64, "latin": "Hydrogenium, i n", "meaning": "водород"},
+    {"id": 65, "latin": "peroxydum, i n", "meaning": "перекись"},
+    {"id": 66, "latin": "Tricicum, i n", "meaning": "пшеница"},
+    {"id": 67, "latin": "Mentholum, i n", "meaning": "ментол"},
+    {"id": 68, "latin": "oleum Persicorum", "meaning": "персиковое масло"},
+    {"id": 69, "latin": "Iodoformium, i n", "meaning": "иодоформ"},
+    {"id": 70, "latin": "Streptocidum, i n", "meaning": "стрептоцид"},
+    {"id": 71, "latin": "medicinalis, e", "meaning": "медицинский"},
+    {"id": 72, "latin": "Thymolum, i n", "meaning": "тимол"},
+    {"id": 73, "latin": "Viride nitens, Viridis nitentis n", "meaning": "бриллиантовая зелень"},
+    {"id": 74, "latin": "Dimedrolum, i n", "meaning": "димедрол"},
+    {"id": 75, "latin": "fluidus, a, um", "meaning": "жидкий"},
+    {"id": 76, "latin": "folium, i n", "meaning": "лист"},
+    {"id": 77, "latin": "Eucalyptus, i f", "meaning": "эвкалипт"},
+    {"id": 78, "latin": "Salvia, ae f", "meaning": "шалфей"},
+    {"id": 79, "latin": "rhizoma, atis n", "meaning": "корневище"},
+    {"id": 80, "latin": "Adonis, idis f (m)", "meaning": "адонис, горицвет"},
+    {"id": 81, "latin": "vernalis, e", "meaning": "весенний"},
+    {"id": 82, "latin": "Cocainum, i n", "meaning": "кокаин"},
+    {"id": 83, "latin": "Erythromycinum, i n", "meaning": "эритромицин"},
+]
+
 ADJECTIVE_ENDINGS_RE = re.compile(r"(ой|ый|ий|ая|яя|ое|ее)$", re.IGNORECASE)
 
 
@@ -395,6 +481,41 @@ def check_answer(user_input: str, card: dict, direction: str) -> dict:
         "is_correct": is_correct,
         "full_correct_answer": full_answer,
         "homonyms": homonyms,
+    }
+
+
+def normalize_lexical_tokens(raw: str) -> list[str]:
+    cleaned = raw.lower().replace("ё", "е")
+    cleaned = re.sub(r'[(),.;:«»"\'“”]', " ", cleaned)
+    tokens = []
+    for tok in cleaned.split():
+        stripped = re.sub(r"^[-–—]+|[-–—]+$", "", tok)
+        if stripped:
+            tokens.append(stripped)
+    return tokens
+
+
+def get_accepted_lexical_signatures(latin: str) -> list[str]:
+    signatures: set[str] = set()
+    clean_tokens = normalize_lexical_tokens(latin)
+    if clean_tokens:
+        signatures.add(" ".join(clean_tokens))
+    dual_match = re.match(r"^(.*\b[fmn])\s*\(([fmn])\)\s*$", latin, re.IGNORECASE)
+    if dual_match:
+        base_tokens = normalize_lexical_tokens(dual_match.group(1))
+        alt_gender = dual_match.group(2).lower()
+        if base_tokens:
+            signatures.add(" ".join(base_tokens))
+            signatures.add(" ".join(base_tokens[:-1] + [alt_gender]))
+    return sorted(signatures)
+
+
+def check_lexical_answer(user_input: str, entry: dict) -> dict:
+    input_sig = " ".join(normalize_lexical_tokens(user_input))
+    accepted = get_accepted_lexical_signatures(entry["latin"])
+    return {
+        "is_correct": bool(input_sig) and input_sig in accepted,
+        "full_correct_answer": entry["latin"],
     }
 
 
@@ -1003,7 +1124,8 @@ HTML_TEMPLATE = r"""<!doctype html>
     <div class="topbar-inner">
       <div class="brand">MedLexicon</div>
       <nav class="nav" aria-label="Навигация">
-        <button id="nav-trainer" class="active" type="button">Тренажер</button>
+        <button id="nav-trainer" class="active" type="button">Термины</button>
+        <button id="nav-lexical" type="button">Словарные формы</button>
         <button id="nav-dict" type="button">Словарь</button>
       </nav>
       <div class="top-actions">
@@ -1280,10 +1402,157 @@ HTML_TEMPLATE = r"""<!doctype html>
         </table>
       </div>
     </section>
+
+    <!-- Словарные формы: настройки и выбор -->
+    <section id="view-lexical-setup" class="hidden">
+      <div class="card" style="margin-bottom:20px;">
+        <h1>Тренажер словарных форм</h1>
+        <p class="subtitle">
+          Показывается русский перевод — введите латинское слово и его словарную форму (например, <strong>Phenolum, i n</strong>)
+          <span id="lex-mastered-meta"></span>
+        </p>
+
+        <div class="section-header">
+          <p class="section-label" style="margin:0;">Какие слова учить</p>
+        </div>
+        <div class="segmented" id="lex-source-group" role="group" aria-label="Набор словарных форм">
+          <button type="button" data-lexsource="all" id="lex-src-all" class="active">Все (83)</button>
+          <button type="button" data-lexsource="selected" id="lex-src-selected">Выбранные (0)</button>
+          <button type="button" data-lexsource="weak" id="lex-src-weak">Сложные (0)</button>
+        </div>
+
+        <p class="section-label">Порядок слов</p>
+        <div class="segmented" id="lex-order-group" role="group" aria-label="Порядок слов">
+          <button type="button" data-lexorder="sequential" class="active">По списку</button>
+          <button type="button" data-lexorder="random">Случайно</button>
+        </div>
+
+        <p class="section-label">Количество карточек</p>
+        <div class="segmented" id="lex-count-group" role="group" aria-label="Количество карточек">
+          <button type="button" data-lexcount="all" id="lex-count-all" class="active">Все (83)</button>
+          <button type="button" data-lexcount="20">20</button>
+          <button type="button" data-lexcount="40">40</button>
+        </div>
+
+        <div class="actions-row" style="margin-top:0;">
+          <button id="btn-lex-start" type="button" class="btn btn-primary">Начать тренировку</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:12px;">
+          <div>
+            <h2>Список слов для выбора</h2>
+            <p class="subtitle" style="margin-bottom:0;">Всего: <span id="lex-total-count">83</span> <span id="lex-selected-meta"></span></p>
+          </div>
+          <input id="lex-search" class="answer-input" style="max-width:300px; min-height:40px; font-size:14px;" type="search" placeholder="Поиск по переводу или латыни...">
+        </div>
+
+        <div class="dict-toolbar">
+          <div class="dict-filters" id="lex-filter-group">
+            <button type="button" data-lexfilter="all" class="active">Все</button>
+            <button type="button" data-lexfilter="selected">Выбранные</button>
+            <button type="button" data-lexfilter="weak">Сложные</button>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+            <button id="btn-lex-select-shown" type="button" class="btn btn-secondary btn-sm">Выбрать показанные</button>
+            <button id="btn-lex-clear" type="button" class="link-btn muted hidden">Сбросить выбор</button>
+            <button id="btn-lex-train-selected" type="button" class="btn btn-primary btn-sm hidden">Тренировать выбранные</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:36px;"><input id="chk-lex-all" type="checkbox" class="chk" aria-label="Выбрать все показанные"></th>
+                <th style="width:46px;">№</th>
+                <th>Русский перевод</th>
+                <th>Латынь и словарная форма</th>
+              </tr>
+            </thead>
+            <tbody id="lex-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Словарные формы: активная карточка -->
+    <section id="view-lexical-trainer" class="hidden">
+      <div class="stats-bar">
+        <div>
+          <span id="lex-order-meta" class="stat-accent">По списку · </span>
+          Карточка <strong id="lex-current">1</strong> из <strong id="lex-total">83</strong>
+        </div>
+        <div>
+          <span id="lex-streak-wrap" class="stat-accent hidden"></span>
+          <span class="stat-ok"><span id="lex-correct">0</span> верно</span>
+          <span aria-hidden="true"> · </span>
+          <span class="stat-err"><span id="lex-wrong-text">0 ошибок</span></span>
+        </div>
+      </div>
+      <div class="progress-track" aria-hidden="true">
+        <div id="lex-progress-fill" class="progress-fill"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-top-row">
+          <div class="direction-meta">Русский → Латынь + словарная форма</div>
+          <button id="btn-lex-hint" type="button" class="link-btn">Подсказка</button>
+        </div>
+        <div id="lex-prompt" class="prompt-word ru"></div>
+        <div id="lex-hint" class="hint-box hidden"></div>
+
+        <div class="answer-form">
+          <form id="lex-answer-form" class="answer-form" style="flex:1 1 auto;" autocomplete="off">
+            <input id="lex-answer-input" class="answer-input" type="text" placeholder="Например: Phenolum, i n" spellcheck="false" autocapitalize="off">
+            <button id="btn-lex-submit" type="submit" class="btn btn-primary">Проверить</button>
+          </form>
+          <button id="btn-lex-next" type="button" class="btn btn-primary hidden">Дальше →</button>
+        </div>
+
+        <div id="lex-feedback-box" class="feedback hidden" role="status" aria-live="polite">
+          <div id="lex-feedback-title" class="feedback-title"></div>
+          <div id="lex-feedback-detail" class="feedback-detail"></div>
+        </div>
+
+        <div class="card-footer">
+          <span>Enter — проверить ответ и перейти дальше</span>
+          <div style="display:flex; gap:14px;">
+            <button id="btn-lex-finish" type="button" class="link-btn muted">Завершить</button>
+            <button id="btn-lex-back" type="button" class="link-btn muted">К списку</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Словарные формы: результаты -->
+    <section id="view-lexical-results" class="card hidden">
+      <h1>Раунд словарных форм завершён</h1>
+      <p id="lex-res-subtitle" class="subtitle"></p>
+      <div class="summary-grid">
+        <div class="summary-cell"><div id="lex-res-pct" class="summary-num">0%</div><div class="summary-lbl">Точность</div></div>
+        <div class="summary-cell"><div id="lex-res-ok" class="summary-num stat-ok">0</div><div class="summary-lbl">Правильно</div></div>
+        <div class="summary-cell"><div id="lex-res-err" class="summary-num stat-err">0</div><div class="summary-lbl">С ошибкой</div></div>
+      </div>
+      <div class="actions-row">
+        <button id="btn-lex-retry-mistakes" type="button" class="btn btn-primary hidden">Повторить ошибки</button>
+        <button id="btn-lex-restart" type="button" class="btn btn-secondary">Начать заново</button>
+        <button id="btn-lex-to-setup" type="button" class="btn btn-secondary">К списку и настройкам</button>
+      </div>
+      <div id="lex-mistakes-section" class="table-wrap hidden">
+        <p class="section-label" style="margin-top:24px;">Ошибки</p>
+        <table>
+          <thead><tr><th>Перевод</th><th>Словарная форма</th><th>Ваш ответ</th></tr></thead>
+          <tbody id="lex-mistakes-tbody"></tbody>
+        </table>
+      </div>
+    </section>
   </main>
 
   <script>
     let ALL_TERMS = {{ terms_json | safe }};
+    const LEXICAL_TERMS = {{ lexical_terms_json | safe }};
 
     const THEME_KEY = "medlexicon_theme_v1";
     const SELECTED_KEY = "medlexicon_selected_ids_v1";
@@ -1355,10 +1624,14 @@ HTML_TEMPLATE = r"""<!doctype html>
       setup: document.getElementById("view-setup"),
       trainer: document.getElementById("view-trainer"),
       results: document.getElementById("view-results"),
-      dict: document.getElementById("view-dict")
+      dict: document.getElementById("view-dict"),
+      lexSetup: document.getElementById("view-lexical-setup"),
+      lexTrainer: document.getElementById("view-lexical-trainer"),
+      lexResults: document.getElementById("view-lexical-results")
     };
 
     const navTrainer = document.getElementById("nav-trainer");
+    const navLexical = document.getElementById("nav-lexical");
     const navDict = document.getElementById("nav-dict");
     const btnTheme = document.getElementById("btn-theme");
     const answerInput = document.getElementById("answer-input");
@@ -1388,9 +1661,12 @@ HTML_TEMPLATE = r"""<!doctype html>
 
     function showView(name) {
       Object.keys(views).forEach(k => views[k].classList.toggle("hidden", k !== name));
-      navTrainer.classList.toggle("active", name !== "dict");
+      const isLex = name.startsWith("lex");
+      navTrainer.classList.toggle("active", !isLex && name !== "dict");
+      navLexical.classList.toggle("active", isLex);
       navDict.classList.toggle("active", name === "dict");
       if (name === "setup") syncAllCounts();
+      if (name === "lexSetup") renderLexList();
     }
 
     function shuffle(arr) {
@@ -2127,10 +2403,391 @@ HTML_TEMPLATE = r"""<!doctype html>
         e.preventDefault();
         nextCard();
       }
+      if (e.key === "Enter" && !e.repeat && !views.lexTrainer.classList.contains("hidden") && lexState.checked) {
+        e.preventDefault();
+        nextLexCard();
+      }
+    });
+
+    // --- Словарные формы (Лексический минимум) ---
+    const LEX_SEL_KEY = "medlexicon_lexical_selected_v1";
+    const LEX_PROG_KEY = "medlexicon_lexical_progress_v1";
+
+    function loadLexSel() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(LEX_SEL_KEY) || "[]");
+        const valid = new Set(LEXICAL_TERMS.map(t => t.id));
+        return new Set((Array.isArray(arr) ? arr : []).filter(id => valid.has(id)));
+      } catch (e) { return new Set(); }
+    }
+    function loadLexProg() {
+      try {
+        const obj = JSON.parse(localStorage.getItem(LEX_PROG_KEY) || "{}");
+        return obj && typeof obj === "object" ? obj : {};
+      } catch (e) { return {}; }
+    }
+
+    const lexState = {
+      source: "all",
+      order: "sequential",
+      count: "all",
+      filter: "all",
+      selectedIds: loadLexSel(),
+      progress: loadLexProg(),
+      deck: [],
+      orderLabel: "По списку",
+      index: 0,
+      correct: 0,
+      wrong: 0,
+      streak: 0,
+      bestStreak: 0,
+      hintLevel: 0,
+      mistakes: [],
+      checked: false,
+      busy: false
+    };
+
+    function getLexWeak() {
+      return LEXICAL_TERMS.filter(t => getTermStatus(lexState.progress[t.id]) === "weak");
+    }
+    function getLexMasteredCount() {
+      return LEXICAL_TERMS.filter(t => getTermStatus(lexState.progress[t.id]) === "mastered").length;
+    }
+    function getLexFiltered() {
+      const q = (document.getElementById("lex-search").value || "").trim().toLowerCase().replace(/ё/g, "е");
+      return LEXICAL_TERMS.filter(item => {
+        if (lexState.filter === "selected" && !lexState.selectedIds.has(item.id)) return false;
+        if (lexState.filter === "weak" && getTermStatus(lexState.progress[item.id]) !== "weak") return false;
+        if (!q) return true;
+        return item.latin.toLowerCase().includes(q) || item.meaning.toLowerCase().replace(/ё/g, "е").includes(q);
+      });
+    }
+
+    function syncLexCounts() {
+      const total = LEXICAL_TERMS.length;
+      const selCount = lexState.selectedIds.size;
+      const weakCount = getLexWeak().length;
+      const mastered = getLexMasteredCount();
+
+      document.getElementById("lex-total-count").textContent = String(total);
+      document.getElementById("lex-selected-meta").textContent = selCount > 0 ? " · выбрано: " + selCount : "";
+      document.getElementById("lex-mastered-meta").textContent = mastered > 0 ? " · выучено: " + mastered : "";
+
+      document.getElementById("lex-src-all").textContent = "Все (" + total + ")";
+      document.getElementById("lex-src-selected").textContent = "Выбранные (" + selCount + ")";
+      document.getElementById("lex-src-weak").textContent = "Сложные (" + weakCount + ")";
+
+      const poolSize = lexState.source === "selected" ? selCount : lexState.source === "weak" ? weakCount : total;
+      document.getElementById("lex-count-all").textContent = "Все (" + poolSize + ")";
+      document.getElementById("btn-lex-start").disabled = poolSize === 0;
+
+      document.querySelectorAll("#lex-filter-group button").forEach(b => {
+        const f = b.dataset.lexfilter;
+        if (f === "all") b.textContent = "Все (" + total + ")";
+        if (f === "selected") b.textContent = "Выбранные (" + selCount + ")";
+        if (f === "weak") b.textContent = "Сложные (" + weakCount + ")";
+      });
+
+      const trainSelBtn = document.getElementById("btn-lex-train-selected");
+      const clearBtn = document.getElementById("btn-lex-clear");
+      if (selCount > 0) {
+        trainSelBtn.textContent = "Тренировать выбранные (" + selCount + ") →";
+        trainSelBtn.classList.remove("hidden");
+        clearBtn.classList.remove("hidden");
+      } else {
+        trainSelBtn.classList.add("hidden");
+        clearBtn.classList.add("hidden");
+      }
+    }
+
+    function renderLexList() {
+      syncLexCounts();
+      const filtered = getLexFiltered();
+      const allShown = filtered.length > 0 && filtered.every(i => lexState.selectedIds.has(i.id));
+      document.getElementById("chk-lex-all").checked = allShown;
+      document.getElementById("btn-lex-select-shown").textContent = allShown ? "Снять с показанных" : "Выбрать показанные";
+      document.getElementById("btn-lex-select-shown").disabled = filtered.length === 0;
+
+      if (filtered.length === 0) {
+        document.getElementById("lex-tbody").innerHTML = "<tr><td colspan='4' style='text-align:center; padding:24px; color:var(--text-muted);'>Ничего не найдено.</td></tr>";
+        return;
+      }
+
+      document.getElementById("lex-tbody").innerHTML = filtered.map(item => {
+        const isSel = lexState.selectedIds.has(item.id);
+        const status = getTermStatus(lexState.progress[item.id]);
+        const badge = status === "mastered" ? "<span class='inline-meta' style='color:var(--ok-text);'>· выучено</span>"
+          : status === "weak" ? "<span class='inline-meta' style='color:var(--err-text);'>· сложное</span>" : "";
+        return "<tr class='" + (isSel ? "row-selected" : "") + "'>" +
+          "<td><input type='checkbox' class='chk' data-lex-sel='" + item.id + "'" + (isSel ? " checked" : "") + "></td>" +
+          "<td style='color:var(--text-subtle);font-variant-numeric:tabular-nums;'>" + item.id + "</td>" +
+          "<td><button type='button' class='term-click' data-lex-toggle='" + item.id + "' style='font-weight:500;'>" + escapeHtml(item.meaning) + "</button>" + badge + "</td>" +
+          "<td class='term-cell'>" + escapeHtml(item.latin) + "</td>" +
+        "</tr>";
+      }).join("");
+    }
+
+    function toggleLexSelect(id) {
+      if (lexState.selectedIds.has(id)) lexState.selectedIds.delete(id);
+      else lexState.selectedIds.add(id);
+      try { localStorage.setItem(LEX_SEL_KEY, JSON.stringify(Array.from(lexState.selectedIds))); } catch (e) {}
+      renderLexList();
+    }
+
+    function startLexRound(customPool, labelOverride, forceAll) {
+      let pool = customPool;
+      if (!pool) {
+        pool = lexState.source === "selected" ? LEXICAL_TERMS.filter(t => lexState.selectedIds.has(t.id))
+          : lexState.source === "weak" ? getLexWeak() : LEXICAL_TERMS;
+      }
+      if (pool.length === 0) return;
+      const ordered = lexState.order === "random" ? shuffle(pool) : pool.slice();
+      const limit = (forceAll || lexState.count === "all") ? ordered.length : Math.min(Number(lexState.count), ordered.length);
+      lexState.deck = ordered.slice(0, limit);
+      lexState.orderLabel = labelOverride || (lexState.order === "sequential" ? "По списку" : "Случайно");
+      lexState.index = 0;
+      lexState.correct = 0;
+      lexState.wrong = 0;
+      lexState.streak = 0;
+      lexState.bestStreak = 0;
+      lexState.mistakes = [];
+      lexState.checked = false;
+      showView("lexTrainer");
+      renderLexCard();
+    }
+
+    function buildLexHint(latin, level) {
+      return latin.trim().split(/\s+/).map((part, idx) => {
+        const hasComma = part.endsWith(",");
+        const core = part.replace(/,$/, "");
+        const chars = Array.from(core);
+        if (chars.length <= 1) return (level === 1 ? "·" : core) + (hasComma ? "," : "");
+        const reveal = idx === 0
+          ? (level === 1 ? 1 : Math.min(chars.length - 1, Math.max(2, Math.ceil(chars.length * 0.45))))
+          : (level === 1 ? 0 : 1);
+        return (reveal > 0 ? chars.slice(0, reveal).join("") + "·".repeat(chars.length - reveal) : "·".repeat(chars.length)) + (hasComma ? "," : "");
+      }).join(" ");
+    }
+
+    function renderLexCard() {
+      const card = lexState.deck[lexState.index];
+      if (!card) { renderLexResults(); return; }
+      lexState.checked = false;
+      lexState.hintLevel = 0;
+      document.getElementById("lex-order-meta").textContent = lexState.orderLabel + " · ";
+      document.getElementById("lex-current").textContent = String(lexState.index + 1);
+      document.getElementById("lex-total").textContent = String(lexState.deck.length);
+      document.getElementById("lex-correct").textContent = String(lexState.correct);
+      document.getElementById("lex-wrong-text").textContent = formatErrorsLabel(lexState.wrong);
+      const stWrap = document.getElementById("lex-streak-wrap");
+      if (lexState.streak >= 2) { stWrap.textContent = "серия " + lexState.streak + " · "; stWrap.classList.remove("hidden"); }
+      else stWrap.classList.add("hidden");
+
+      document.getElementById("lex-progress-fill").style.width = Math.round((lexState.index / lexState.deck.length) * 100) + "%";
+      document.getElementById("lex-prompt").textContent = card.meaning;
+
+      const btnLexHint = document.getElementById("btn-lex-hint");
+      btnLexHint.classList.remove("hidden");
+      btnLexHint.disabled = false;
+      btnLexHint.textContent = "Подсказка";
+      document.getElementById("lex-hint").classList.add("hidden");
+
+      const inp = document.getElementById("lex-answer-input");
+      inp.value = "";
+      inp.disabled = false;
+      document.getElementById("btn-lex-submit").classList.remove("hidden");
+      document.getElementById("btn-lex-next").classList.add("hidden");
+      document.getElementById("lex-feedback-box").className = "feedback hidden";
+      inp.focus();
+    }
+
+    function nextLexCard() {
+      lexState.index += 1;
+      if (lexState.index >= lexState.deck.length) renderLexResults();
+      else renderLexCard();
+    }
+
+    function renderLexResults() {
+      const answered = lexState.correct + lexState.wrong;
+      const pct = answered > 0 ? Math.round((lexState.correct / answered) * 100) : 0;
+      document.getElementById("lex-res-pct").textContent = pct + "%";
+      document.getElementById("lex-res-ok").textContent = String(lexState.correct);
+      document.getElementById("lex-res-err").textContent = String(lexState.wrong);
+      document.getElementById("lex-res-subtitle").textContent =
+        "Пройдено слов: " + answered + " из " + lexState.deck.length + (lexState.bestStreak >= 2 ? " · лучшая серия: " + lexState.bestStreak : "");
+
+      const btnRetry = document.getElementById("btn-lex-retry-mistakes");
+      const sec = document.getElementById("lex-mistakes-section");
+      const tbody = document.getElementById("lex-mistakes-tbody");
+      if (lexState.mistakes.length > 0) {
+        btnRetry.classList.remove("hidden");
+        btnRetry.textContent = "Повторить ошибки (" + lexState.mistakes.length + ")";
+        sec.classList.remove("hidden");
+        tbody.innerHTML = lexState.mistakes.map(m =>
+          "<tr><td>" + escapeHtml(m.entry.meaning) + "</td><td class='term-cell'>" + escapeHtml(m.entry.latin) + "</td><td style='color:var(--err-text);'>" + escapeHtml(m.userAnswer) + "</td></tr>"
+        ).join("");
+      } else {
+        btnRetry.classList.add("hidden");
+        sec.classList.add("hidden");
+        tbody.innerHTML = "";
+      }
+      showView("lexResults");
+    }
+
+    navLexical.addEventListener("click", () => {
+      if (lexState.deck.length > 0 && lexState.index < lexState.deck.length && !views.lexTrainer.classList.contains("hidden")) {
+        showView("lexTrainer");
+      } else {
+        showView("lexSetup");
+      }
+    });
+
+    document.querySelectorAll("#lex-source-group button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        lexState.source = btn.dataset.lexsource;
+        document.querySelectorAll("#lex-source-group button").forEach(b => b.classList.toggle("active", b === btn));
+        syncLexCounts();
+      });
+    });
+    document.querySelectorAll("#lex-order-group button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        lexState.order = btn.dataset.lexorder;
+        document.querySelectorAll("#lex-order-group button").forEach(b => b.classList.toggle("active", b === btn));
+      });
+    });
+    document.querySelectorAll("#lex-count-group button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        lexState.count = btn.dataset.lexcount;
+        document.querySelectorAll("#lex-count-group button").forEach(b => b.classList.toggle("active", b === btn));
+      });
+    });
+    document.querySelectorAll("#lex-filter-group button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        lexState.filter = btn.dataset.lexfilter;
+        document.querySelectorAll("#lex-filter-group button").forEach(b => b.classList.toggle("active", b === btn));
+        renderLexList();
+      });
+    });
+
+    document.getElementById("lex-search").addEventListener("input", renderLexList);
+    function toggleLexShown() {
+      const filtered = getLexFiltered();
+      if (!filtered.length) return;
+      const allShown = filtered.every(i => lexState.selectedIds.has(i.id));
+      filtered.forEach(i => allShown ? lexState.selectedIds.delete(i.id) : lexState.selectedIds.add(i.id));
+      try { localStorage.setItem(LEX_SEL_KEY, JSON.stringify(Array.from(lexState.selectedIds))); } catch (e) {}
+      renderLexList();
+    }
+    document.getElementById("btn-lex-select-shown").addEventListener("click", toggleLexShown);
+    document.getElementById("chk-lex-all").addEventListener("change", toggleLexShown);
+    document.getElementById("btn-lex-clear").addEventListener("click", () => {
+      lexState.selectedIds.clear();
+      try { localStorage.setItem(LEX_SEL_KEY, "[]"); } catch (e) {}
+      renderLexList();
+    });
+    document.getElementById("lex-tbody").addEventListener("change", e => {
+      const chk = e.target.closest("input[data-lex-sel]");
+      if (chk) toggleLexSelect(Number(chk.dataset.lexSel));
+    });
+    document.getElementById("lex-tbody").addEventListener("click", e => {
+      const btn = e.target.closest("button[data-lex-toggle]");
+      if (btn) toggleLexSelect(Number(btn.dataset.lexToggle));
+    });
+
+    document.getElementById("btn-lex-start").addEventListener("click", () => startLexRound());
+    document.getElementById("btn-lex-train-selected").addEventListener("click", () => {
+      const pool = LEXICAL_TERMS.filter(t => lexState.selectedIds.has(t.id));
+      if (!pool.length) return;
+      lexState.source = "selected";
+      document.querySelectorAll("#lex-source-group button").forEach(b => b.classList.toggle("active", b.dataset.lexsource === "selected"));
+      startLexRound(pool, "Выбранные · " + (lexState.order === "sequential" ? "по списку" : "случайно"), true);
+    });
+
+    document.getElementById("btn-lex-hint").addEventListener("click", () => {
+      if (lexState.checked) return;
+      const card = lexState.deck[lexState.index];
+      if (!card) return;
+      lexState.hintLevel = lexState.hintLevel === 0 ? 1 : 2;
+      const hintEl = document.getElementById("lex-hint");
+      hintEl.innerHTML = "Подсказка: <strong>" + escapeHtml(buildLexHint(card.latin, lexState.hintLevel)) + "</strong>";
+      hintEl.classList.remove("hidden");
+      const btn = document.getElementById("btn-lex-hint");
+      if (lexState.hintLevel === 1) btn.textContent = "Ещё буквы";
+      else { btn.textContent = "Подсказка открыта"; btn.disabled = true; }
+      document.getElementById("lex-answer-input").focus();
+    });
+
+    document.getElementById("lex-answer-form").addEventListener("submit", async e => {
+      e.preventDefault();
+      if (lexState.checked || lexState.busy) return;
+      const card = lexState.deck[lexState.index];
+      if (!card) return;
+      const inp = document.getElementById("lex-answer-input");
+      const userAnswer = inp.value.trim();
+      lexState.busy = true;
+      try {
+        const resp = await fetch("/api/lexical/check", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id: card.id, answer: userAnswer })
+        });
+        const data = await resp.json();
+        lexState.checked = true;
+        inp.disabled = true;
+        document.getElementById("btn-lex-submit").classList.add("hidden");
+        document.getElementById("btn-lex-hint").classList.add("hidden");
+        document.getElementById("lex-hint").classList.add("hidden");
+        const nextBtn = document.getElementById("btn-lex-next");
+        nextBtn.classList.remove("hidden");
+        nextBtn.textContent = lexState.index + 1 >= lexState.deck.length ? "К результатам →" : "Дальше →";
+
+        const stat = lexState.progress[card.id] || { correct: 0, wrong: 0 };
+        const fb = document.getElementById("lex-feedback-box");
+        const ft = document.getElementById("lex-feedback-title");
+        if (data.is_correct) {
+          lexState.correct += 1;
+          lexState.streak += 1;
+          lexState.bestStreak = Math.max(lexState.bestStreak, lexState.streak);
+          stat.correct += 1;
+          fb.className = "feedback ok";
+          ft.textContent = "✓ Верно";
+        } else {
+          lexState.wrong += 1;
+          lexState.streak = 0;
+          stat.wrong += 1;
+          lexState.mistakes.push({ entry: card, userAnswer: userAnswer || "—" });
+          fb.className = "feedback err";
+          ft.textContent = "✕ Неверно";
+        }
+        lexState.progress[card.id] = stat;
+        try { localStorage.setItem(LEX_PROG_KEY, JSON.stringify(lexState.progress)); } catch (err) {}
+
+        document.getElementById("lex-feedback-detail").innerHTML =
+          "<strong>Словарная форма:</strong> " + escapeHtml(card.latin) + " — " + escapeHtml(card.meaning);
+        document.getElementById("lex-correct").textContent = String(lexState.correct);
+        document.getElementById("lex-wrong-text").textContent = formatErrorsLabel(lexState.wrong);
+        const stWrap = document.getElementById("lex-streak-wrap");
+        if (lexState.streak >= 2) { stWrap.textContent = "серия " + lexState.streak + " · "; stWrap.classList.remove("hidden"); }
+        else stWrap.classList.add("hidden");
+        document.getElementById("lex-progress-fill").style.width = Math.round(((lexState.index + 1) / lexState.deck.length) * 100) + "%";
+        nextBtn.focus();
+      } finally {
+        lexState.busy = false;
+      }
+    });
+
+    document.getElementById("btn-lex-next").addEventListener("click", e => { e.preventDefault(); nextLexCard(); });
+    document.getElementById("btn-lex-finish").addEventListener("click", renderLexResults);
+    document.getElementById("btn-lex-back").addEventListener("click", () => showView("lexSetup"));
+    document.getElementById("btn-lex-to-setup").addEventListener("click", () => showView("lexSetup"));
+    document.getElementById("btn-lex-restart").addEventListener("click", () => startLexRound());
+    document.getElementById("btn-lex-retry-mistakes").addEventListener("click", () => {
+      if (lexState.mistakes.length) startLexRound(lexState.mistakes.map(m => m.entry), "Работа над ошибками", true);
     });
 
     updatePromptPreview();
     syncAllCounts();
+    syncLexCounts();
   </script>
 </body>
 </html>
@@ -2144,6 +2801,7 @@ def index():
         HTML_TEMPLATE,
         total_terms=len(all_terms),
         terms_json=json.dumps(all_terms, ensure_ascii=False),
+        lexical_terms_json=json.dumps(LEXICAL_TERMS, ensure_ascii=False),
     )
 
 
@@ -2197,6 +2855,19 @@ def api_check():
 
     result = check_answer(answer, card, direction)
     return jsonify(result)
+
+
+@app.route("/api/lexical/check", methods=["POST"])
+def api_lexical_check():
+    payload = request.get_json(silent=True) or {}
+    term_id = payload.get("id")
+    answer = str(payload.get("answer", ""))
+
+    entry = next((item for item in LEXICAL_TERMS if item["id"] == term_id), None)
+    if not entry:
+        return jsonify({"error": "Lexical term not found"}), 404
+
+    return jsonify(check_lexical_answer(answer, entry))
 
 
 if __name__ == "__main__":
