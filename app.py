@@ -1127,7 +1127,7 @@ HTML_TEMPLATE = r"""<!doctype html>
     }
     @media (max-width: 640px) {
       .topbar-inner { padding: 4px 14px; gap: 0; flex-wrap: wrap; }
-      .nav { order: 1; width: 100%; justify-content: space-between; gap: 4px; }
+      .nav { order: 1; width: 100%; justify-content: space-between; gap: 4px; flex-wrap: wrap; }
       .segmented, .dict-filters, .card-footer { max-width: 100%; flex-wrap: wrap; }
       .table-wrap { overflow-x: auto; }
       #view-dict tr > :nth-child(2), #view-lexical-setup tr > :nth-child(2) { display:none; }
@@ -1147,6 +1147,7 @@ HTML_TEMPLATE = r"""<!doctype html>
         <button id="nav-trainer" class="active" type="button">Термины</button>
         <button id="nav-lexical" type="button">Словарные формы</button>
         <button id="nav-dict" type="button">Словарь</button>
+        <button id="nav-custom" type="button">Свои слова</button>
       </nav>
       <div class="top-actions">
         <button id="btn-theme" class="icon-btn" type="button" aria-label="Переключить тему" title="Светлая / тёмная тема">🌙</button>
@@ -1302,7 +1303,7 @@ HTML_TEMPLATE = r"""<!doctype html>
     <section id="view-dict" class="card hidden">
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:12px;">
         <div>
-          <h1>Словарь и выбор терминов</h1>
+          <h1 id="dict-title">Встроенный словарь</h1>
           <p class="subtitle" style="margin-bottom:0;">
             Всего: <span id="dict-total-count">{{ total_terms }}</span>
             <span id="dict-selected-meta"></span>
@@ -1395,7 +1396,6 @@ HTML_TEMPLATE = r"""<!doctype html>
           <button type="button" data-filter="all" class="active">Все</button>
           <button type="button" data-filter="selected">Выбранные</button>
           <button type="button" data-filter="weak">Сложные</button>
-          <button type="button" data-filter="custom">Свои</button>
         </div>
 
         <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
@@ -1591,7 +1591,6 @@ HTML_TEMPLATE = r"""<!doctype html>
       const {words, hidden} = await library.read();
       ALL_TERMS = seed.filter(t => !t.is_custom && !hidden.has('terms:' + t.id)).concat(words);
       LEXICAL_TERMS = lexSeed.filter(t => !hidden.has('lex:' + t.id));
-      document.getElementById('restore-terms').classList.toggle('hidden', !seed.some(t => hidden.has('terms:' + t.id)));
       document.getElementById('restore-lex').classList.toggle('hidden', LEXICAL_TERMS.length === lexSeed.length);
     }
     try { library = await openLibrary(seed); await refreshWords(); } catch { storageWarning(); }
@@ -1661,6 +1660,7 @@ HTML_TEMPLATE = r"""<!doctype html>
       checked: false,
       busy: false,
       dictFilter: "all",
+      customTab: false,
       aiCount: 30,
       selectedIds: loadSelectedSet(),
       progress: loadProgress()
@@ -1710,7 +1710,8 @@ HTML_TEMPLATE = r"""<!doctype html>
       const isLex = name.startsWith("lex");
       navTrainer.classList.toggle("active", !isLex && name !== "dict");
       navLexical.classList.toggle("active", isLex);
-      navDict.classList.toggle("active", name === "dict");
+      navDict.classList.toggle("active", name === "dict" && !state.customTab);
+      document.getElementById('nav-custom').classList.toggle('active', name === 'dict' && state.customTab);
       if (name === "setup") syncAllCounts();
       if (name === "lexSetup") renderLexList();
     }
@@ -1734,8 +1735,12 @@ HTML_TEMPLATE = r"""<!doctype html>
       return ALL_TERMS.filter(t => getTermStatus(state.progress[t.id]) === "mastered").length;
     }
 
-    function getSelectedTerms() {
-      return ALL_TERMS.filter(t => state.selectedIds.has(t.id));
+    function getDictionaryTerms() {
+      return ALL_TERMS.filter(t => Boolean(t.is_custom) === state.customTab);
+    }
+
+    function getSelectedTerms(terms = ALL_TERMS) {
+      return terms.filter(t => state.selectedIds.has(t.id));
     }
 
     function buildDeck(sourceTerms, mode, count) {
@@ -2032,14 +2037,17 @@ HTML_TEMPLATE = r"""<!doctype html>
       const selectedCount = getSelectedTerms().length;
       const weakCount = getWeakTerms().length;
       const masteredCount = getMasteredCount();
-      const customCount = ALL_TERMS.filter(t => t.is_custom).length;
+      const words = getDictionaryTerms();
+      const selectedHere = getSelectedTerms(words).length;
+      const weakHere = words.filter(t => getTermStatus(state.progress[t.id]) === 'weak').length;
+      document.getElementById('restore-terms').classList.toggle('hidden', state.customTab || words.length === seed.filter(t => !t.is_custom).length);
 
       document.getElementById("setup-total-count").textContent = String(total);
       document.getElementById("setup-mastered-meta").textContent =
         masteredCount > 0 ? " · выучено: " + masteredCount : "";
-      document.getElementById("dict-total-count").textContent = String(total);
+      document.getElementById("dict-total-count").textContent = String(words.length);
       document.getElementById("dict-selected-meta").textContent =
-        selectedCount > 0 ? " · выбрано для карточек: " + selectedCount : "";
+        selectedHere > 0 ? " · выбрано для карточек: " + selectedHere : "";
 
       document.getElementById("src-btn-all").textContent = "Вся база (" + total + ")";
       document.getElementById("src-btn-selected").textContent = "Выбранные (" + selectedCount + ")";
@@ -2064,19 +2072,18 @@ HTML_TEMPLATE = r"""<!doctype html>
       const filters = document.querySelectorAll("#dict-filter-group button");
       filters.forEach(btn => {
         const f = btn.dataset.filter;
-        if (f === "all") btn.textContent = "Все (" + total + ")";
-        if (f === "selected") btn.textContent = "Выбранные (" + selectedCount + ")";
-        if (f === "weak") btn.textContent = "Сложные (" + weakCount + ")";
-        if (f === "custom") btn.textContent = "Свои (" + customCount + ")";
+        if (f === "all") btn.textContent = "Все (" + words.length + ")";
+        if (f === "selected") btn.textContent = "Выбранные (" + selectedHere + ")";
+        if (f === "weak") btn.textContent = "Сложные (" + weakHere + ")";
       });
 
       const trainBtn = document.getElementById("btn-train-selected");
       const clearBtn = document.getElementById("btn-clear-selected");
       const deleteBtn = document.getElementById('btn-delete-selected');
-      deleteBtn.classList.toggle('hidden', !selectedCount);
-      deleteBtn.textContent = `Удалить выбранные (${selectedCount})`;
-      if (selectedCount > 0) {
-        trainBtn.textContent = "Тренировать выбранные (" + selectedCount + ") →";
+      deleteBtn.classList.toggle('hidden', !selectedHere);
+      deleteBtn.textContent = `Удалить выбранные (${selectedHere})`;
+      if (selectedHere > 0) {
+        trainBtn.textContent = "Тренировать выбранные (" + selectedHere + ") →";
         trainBtn.classList.remove("hidden");
         clearBtn.classList.remove("hidden");
       } else {
@@ -2087,21 +2094,15 @@ HTML_TEMPLATE = r"""<!doctype html>
 
     function getFilteredDictTerms(query) {
       const q = (query || "").trim().toLowerCase().replace(/ё/g, "е");
-      return ALL_TERMS.filter(item => {
+      return getDictionaryTerms().filter(item => {
         if (state.dictFilter === "selected" && !state.selectedIds.has(item.id)) return false;
         if (state.dictFilter === "weak" && getTermStatus(state.progress[item.id]) !== "weak") return false;
-        if (state.dictFilter === "custom" && !item.is_custom) return false;
         if (!q) return true;
         return (
           item.term.toLowerCase().includes(q) ||
           item.meaning.toLowerCase().replace(/ё/g, "е").includes(q)
         );
-      }).sort((a, b) => {
-        const ac = a.is_custom ? 1 : 0;
-        const bc = b.is_custom ? 1 : 0;
-        if (ac !== bc) return bc - ac;
-        return ac ? b.id - a.id : a.id - b.id;
-      });
+      }).sort((a, b) => state.customTab ? b.id - a.id : a.id - b.id);
     }
 
     function renderDictionary(query) {
@@ -2113,10 +2114,12 @@ HTML_TEMPLATE = r"""<!doctype html>
       document.getElementById("btn-select-shown").textContent =
         allShownSelected ? "Снять с показанных" : "Выбрать показанные";
       document.getElementById("btn-select-shown").disabled = filtered.length === 0;
+      document.getElementById('btn-export-txt').disabled = !filtered.length && !getSelectedTerms(getDictionaryTerms()).length;
 
       if (filtered.length === 0) {
         document.getElementById("dict-tbody").innerHTML =
-          "<tr><td colspan='5' style='text-align:center; padding:28px; color:var(--text-muted);'>Ничего не найдено для текущего фильтра.</td></tr>";
+          "<tr><td colspan='5' style='text-align:center; padding:28px; color:var(--text-muted);'>" +
+          (state.customTab && !getDictionaryTerms().length ? 'Здесь будут ваши слова. Нажмите «+ Добавить», чтобы внести одно слово или список.' : 'Ничего не найдено для текущего фильтра.') + '</td></tr>';
         return;
       }
 
@@ -2278,32 +2281,37 @@ HTML_TEMPLATE = r"""<!doctype html>
     });
 
     document.getElementById("btn-open-prompt").addEventListener("click", () => {
+      openDictionary(true, 'prompt');
       updatePromptPreview();
-      openDictPanel("prompt");
-      renderDictionary(document.getElementById("dict-search").value);
-      showView("dict");
     });
 
-    function openDictForSelection() {
-      openDictPanel("none");
-      renderDictionary(document.getElementById("dict-search").value);
+    function openDictionary(custom, panel = 'none') {
+      state.customTab = custom;
+      state.dictFilter = 'all';
+      document.getElementById('dict-search').value = '';
+      document.querySelectorAll('#dict-filter-group button').forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+      document.getElementById('dict-title').textContent = custom ? 'Свои слова' : 'Встроенный словарь';
+      document.getElementById('btn-toggle-add').classList.toggle('hidden', !custom);
+      document.getElementById('btn-toggle-prompt').classList.toggle('hidden', !custom);
+      openDictPanel(panel);
+      renderDictionary('');
       showView("dict");
     }
 
-    document.getElementById("btn-open-select").addEventListener("click", openDictForSelection);
-    document.getElementById("btn-setup-pick").addEventListener("click", openDictForSelection);
+    document.getElementById("btn-open-select").addEventListener("click", () => openDictionary(false));
+    document.getElementById("btn-setup-pick").addEventListener("click", () => openDictionary(false));
 
     document.getElementById("btn-select-shown").addEventListener("click", toggleShownSelection);
     document.getElementById("chk-select-all").addEventListener("change", toggleShownSelection);
 
     document.getElementById("btn-clear-selected").addEventListener("click", () => {
-      state.selectedIds.clear();
+      getDictionaryTerms().forEach(t => state.selectedIds.delete(t.id));
       saveSelectedSet(state.selectedIds);
       renderDictionary(document.getElementById("dict-search").value);
     });
 
     document.getElementById("btn-train-selected").addEventListener("click", () => {
-      const pool = getSelectedTerms();
+      const pool = getSelectedTerms(getDictionaryTerms());
       if (pool.length === 0) return;
       state.source = "selected";
       document.querySelectorAll("#source-group button").forEach(b => {
@@ -2313,9 +2321,9 @@ HTML_TEMPLATE = r"""<!doctype html>
     });
 
     document.getElementById("btn-export-txt").addEventListener("click", () => {
-      const selected = getSelectedTerms();
+      const selected = getSelectedTerms(getDictionaryTerms());
       const filtered = getFilteredDictTerms(document.getElementById("dict-search").value);
-      const list = selected.length > 0 ? selected : (filtered.length > 0 ? filtered : ALL_TERMS);
+      const list = selected.length > 0 ? selected : filtered;
       const text = list.map(t => t.term + " — " + t.meaning).join("\n");
       const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
       const url = URL.createObjectURL(blob);
@@ -2411,10 +2419,8 @@ HTML_TEMPLATE = r"""<!doctype html>
         showView("setup");
       }
     });
-    navDict.addEventListener("click", () => {
-      renderDictionary(document.getElementById("dict-search").value);
-      showView("dict");
-    });
+    navDict.addEventListener('click', () => openDictionary(false));
+    document.getElementById('nav-custom').addEventListener('click', () => openDictionary(true));
     document.getElementById("dict-search").addEventListener("input", e => renderDictionary(e.target.value));
 
     document.addEventListener("keydown", e => {
@@ -2820,7 +2826,7 @@ HTML_TEMPLATE = r"""<!doctype html>
       if (group === 'terms') renderDictionary(document.getElementById('dict-search').value);
       else renderLexList();
     }
-    document.getElementById('btn-delete-selected').onclick = () => removeWords('terms', getSelectedTerms());
+    document.getElementById('btn-delete-selected').onclick = () => removeWords('terms', getSelectedTerms(getDictionaryTerms()));
     for (const group of ['terms', 'lex']) {
       document.getElementById('restore-' + group).onclick = async () => {
         try {
