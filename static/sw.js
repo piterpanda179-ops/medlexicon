@@ -1,4 +1,4 @@
-const cacheName = 'medlexicon-shell-v1';
+const cacheName = 'medlexicon-shell-v2';
 const files = ['/', '/static/answers.js', '/static/library.js', '/static/manifest.webmanifest',
   '/static/icon-180.png', '/static/icon-192.png', '/static/icon-512.png'];
 

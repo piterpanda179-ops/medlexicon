@@ -1140,7 +1140,7 @@ HTML_TEMPLATE = r"""<!doctype html>
   </style>
 </head>
 <body>
-  <header class="topbar">
+  <header class="topbar" inert>
     <div class="topbar-inner">
       <div class="brand">MedLexicon</div>
       <nav class="nav" aria-label="Навигация">
@@ -1155,7 +1155,7 @@ HTML_TEMPLATE = r"""<!doctype html>
     </div>
   </header>
 
-  <main class="container">
+  <main class="container" inert>
     <p id="storage-status" role="status" class="hint-note hidden"></p>
     <!-- Экран настроек -->
     <section id="view-setup" class="card">
@@ -2835,6 +2835,8 @@ HTML_TEMPLATE = r"""<!doctype html>
     updatePromptPreview();
     syncAllCounts();
     syncLexCounts();
+    document.querySelector('header').inert = false;
+    document.querySelector('main').inert = false;
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {
       const el = document.getElementById('storage-status');
       el.classList.remove('hidden'); el.append(' Не удалось включить автономный запуск.');
