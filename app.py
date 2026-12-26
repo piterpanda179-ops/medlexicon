@@ -1,6 +1,7 @@
 import json
 import os
 import re
+import unicodedata
 from pathlib import Path
 from flask import Flask, jsonify, render_template_string, request
 
@@ -348,7 +349,9 @@ def delete_custom_term(term_id: int) -> bool:
 
 
 def normalize_text(raw: str) -> str:
-    text = raw.lower().replace("ё", "е")
+    text = unicodedata.normalize('NFKC', raw).lower().replace('ё', 'е').replace('æ', 'ae').replace('œ', 'oe')
+    text = re.sub(r'[\u200b-\u200d\ufeff\u00ad]', '', text)
+    text = re.sub(r'[‐‑‒–—−]', '-', text)
     text = re.sub(r'[«»"\'“”„‟]', "", text)
     text = re.sub(r"\s+", " ", text).strip()
     text = re.sub(r"^[-–—\s.,;:]+|[-–—\s.,;:]+$", "", text)
@@ -403,10 +406,11 @@ def expand_russian_variants(meaning: str) -> list[str]:
             variants.add(norm)
 
     without_numbers = re.sub(r"\b\d+\)\s*", "", meaning)
+    add(meaning)
     add(without_numbers)
     add(re.sub(r"[()]", "", without_numbers))
 
-    segments = [s.strip() for s in re.split(r"[,;]+", without_numbers) if s.strip()]
+    segments = [s.strip() for s in re.split(r"[,;/]+", without_numbers) if s.strip()]
     for segment in segments:
         paren_match = re.match(r"^(.*?)\s*\(([^)]+)\)\s*(.*)$", segment)
         if paren_match:
@@ -462,16 +466,17 @@ def check_answer(user_input: str, card: dict, direction: str) -> dict:
             else card["term"]
         )
 
+    accepted.add(normalize_text(full_answer))
     is_correct = False
     if normalized_input:
         if normalized_input in accepted:
             is_correct = True
         else:
             stripped = re.sub(r"\b\d+\)\s*", "", user_input)
-            if "," in stripped or ";" in stripped:
+            if re.search(r"[,;/]", stripped):
                 parts = [
                     normalize_text(p)
-                    for p in re.split(r"[,;]+", stripped)
+                    for p in re.split(r"[,;/]+", stripped)
                     if normalize_text(p)
                 ]
                 if parts and all(part in accepted for part in parts):
@@ -485,7 +490,7 @@ def check_answer(user_input: str, card: dict, direction: str) -> dict:
 
 
 def normalize_lexical_tokens(raw: str) -> list[str]:
-    cleaned = raw.lower().replace("ё", "е")
+    cleaned = normalize_text(raw)
     cleaned = re.sub(r'[(),.;:«»"\'“”]', " ", cleaned)
     tokens = []
     for tok in cleaned.split():
@@ -523,7 +528,11 @@ HTML_TEMPLATE = r"""<!doctype html>
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="/static/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/static/icon-180.png">
   <title>MedLexicon — Тренажер медицинских терминоэлементов</title>
   <script>
     (function () {
@@ -1110,8 +1119,19 @@ HTML_TEMPLATE = r"""<!doctype html>
       vertical-align: middle;
     }
     .hidden { display: none !important; }
+    body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+    @media (pointer: coarse) {
+      button, .term-click { min-height: 44px; }
+      input:not([type=checkbox]), textarea { font-size: 16px !important; }
+      .chk { width: 22px; height: 22px; }
+    }
     @media (max-width: 640px) {
-      .topbar-inner { padding: 10px 14px; gap: 10px; }
+      .topbar-inner { padding: 4px 14px; gap: 0; flex-wrap: wrap; }
+      .nav { order: 1; width: 100%; justify-content: space-between; gap: 4px; }
+      .segmented, .dict-filters, .card-footer { max-width: 100%; flex-wrap: wrap; }
+      .table-wrap { overflow-x: auto; }
+      #view-dict tr > :nth-child(2), #view-lexical-setup tr > :nth-child(2) { display:none; }
+      td, .card-prompt { overflow-wrap: anywhere; }
       #btn-top-reset { display: none; }
       .card { padding: 18px; }
       .summary-grid, .add-grid, .prompt-grid { grid-template-columns: 1fr; }
@@ -1136,6 +1156,7 @@ HTML_TEMPLATE = r"""<!doctype html>
   </header>
 
   <main class="container">
+    <p id="storage-status" role="status" class="hint-note hidden"></p>
     <!-- Экран настроек -->
     <section id="view-setup" class="card">
       <h1>Тренажер медицинских терминоэлементов</h1>
@@ -1379,7 +1400,9 @@ HTML_TEMPLATE = r"""<!doctype html>
 
         <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
           <button id="btn-select-shown" type="button" class="btn btn-secondary btn-sm">Выбрать показанные</button>
-          <button id="btn-clear-selected" type="button" class="link-btn muted hidden">Сбросить выбор</button>
+           <button id="btn-clear-selected" type="button" class="link-btn muted hidden">Сбросить выбор</button>
+           <button id="btn-delete-selected" type="button" class="del-btn hidden">Удалить выбранные</button>
+           <button id="restore-terms" type="button" class="link-btn hidden">Вернуть базовые слова</button>
           <button id="btn-export-txt" type="button" class="btn btn-secondary btn-sm">Экспорт .txt</button>
           <button id="btn-train-selected" type="button" class="btn btn-primary btn-sm hidden">Тренировать выбранные</button>
         </div>
@@ -1457,6 +1480,8 @@ HTML_TEMPLATE = r"""<!doctype html>
           <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
             <button id="btn-lex-select-shown" type="button" class="btn btn-secondary btn-sm">Выбрать показанные</button>
             <button id="btn-lex-clear" type="button" class="link-btn muted hidden">Сбросить выбор</button>
+            <button id="btn-lex-delete" type="button" class="del-btn hidden">Удалить выбранные</button>
+            <button id="restore-lex" type="button" class="link-btn hidden">Вернуть базовые формы</button>
             <button id="btn-lex-train-selected" type="button" class="btn btn-primary btn-sm hidden">Тренировать выбранные</button>
           </div>
         </div>
@@ -1550,9 +1575,30 @@ HTML_TEMPLATE = r"""<!doctype html>
     </section>
   </main>
 
+  <script src="/static/answers.js"></script>
+  <script src="/static/library.js"></script>
   <script>
-    let ALL_TERMS = {{ terms_json | safe }};
-    const LEXICAL_TERMS = {{ lexical_terms_json | safe }};
+    (async () => {
+    const seed = {{ terms | tojson }};
+    const lexSeed = {{ lexical_terms | tojson }};
+    let ALL_TERMS = seed, LEXICAL_TERMS = lexSeed, library;
+    function storageWarning() {
+      const el = document.getElementById('storage-status');
+      el.textContent = 'Не удалось открыть или сохранить локальные данные. Проверьте свободное место и разрешение на хранение данных.';
+      el.classList.remove('hidden');
+    }
+    async function refreshWords() {
+      const {words, hidden} = await library.read();
+      ALL_TERMS = seed.filter(t => !t.is_custom && !hidden.has('terms:' + t.id)).concat(words);
+      LEXICAL_TERMS = lexSeed.filter(t => !hidden.has('lex:' + t.id));
+      document.getElementById('restore-terms').classList.toggle('hidden', !seed.some(t => hidden.has('terms:' + t.id)));
+      document.getElementById('restore-lex').classList.toggle('hidden', LEXICAL_TERMS.length === lexSeed.length);
+    }
+    try { library = await openLibrary(seed); await refreshWords(); } catch { storageWarning(); }
+    async function addWords(entries) {
+      try { await library.add(entries); await refreshWords(); return true; }
+      catch { storageWarning(); return false; }
+    }
 
     const THEME_KEY = "medlexicon_theme_v1";
     const SELECTED_KEY = "medlexicon_selected_ids_v1";
@@ -1880,16 +1926,7 @@ HTML_TEMPLATE = r"""<!doctype html>
       const userAnswer = answerInput.value.trim();
       state.busy = true;
       try {
-        const resp = await fetch("/api/check", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            id: card.entry.id,
-            direction: card.direction,
-            answer: userAnswer
-          })
-        });
-        const data = await resp.json();
+        const data = gradeTerm(userAnswer, card.entry, card.direction, ALL_TERMS);
         state.checked = true;
         answerInput.disabled = true;
         btnSubmit.classList.add("hidden");
@@ -1921,12 +1958,11 @@ HTML_TEMPLATE = r"""<!doctype html>
         state.progress[card.entry.id] = stat;
         saveProgress(state.progress);
 
-        const fullPair = card.entry.term + " — " + card.entry.meaning;
         const extraHomonyms = (data.homonyms || [])
           .map(h => h.term + " — " + h.meaning)
           .join("; ");
         feedbackDetail.innerHTML =
-          "<strong>Правильный ответ:</strong> " + escapeHtml(fullPair) +
+          "<strong>Правильный ответ:</strong> " + escapeHtml(data.full_correct_answer) +
           (extraHomonyms ? "<br><span style='color:var(--text-muted);font-size:13px;'>Также в базе: " + escapeHtml(extraHomonyms) + "</span>" : "");
 
         document.getElementById("counter-correct").textContent = String(state.correct);
@@ -1988,7 +2024,7 @@ HTML_TEMPLATE = r"""<!doctype html>
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
 
     function syncAllCounts() {
@@ -2036,6 +2072,9 @@ HTML_TEMPLATE = r"""<!doctype html>
 
       const trainBtn = document.getElementById("btn-train-selected");
       const clearBtn = document.getElementById("btn-clear-selected");
+      const deleteBtn = document.getElementById('btn-delete-selected');
+      deleteBtn.classList.toggle('hidden', !selectedCount);
+      deleteBtn.textContent = `Удалить выбранные (${selectedCount})`;
       if (selectedCount > 0) {
         trainBtn.textContent = "Тренировать выбранные (" + selectedCount + ") →";
         trainBtn.classList.remove("hidden");
@@ -2070,6 +2109,7 @@ HTML_TEMPLATE = r"""<!doctype html>
       const filtered = getFilteredDictTerms(query);
       const allShownSelected = filtered.length > 0 && filtered.every(item => state.selectedIds.has(item.id));
       document.getElementById("chk-select-all").checked = allShownSelected;
+      document.getElementById("chk-select-all").indeterminate = !allShownSelected && filtered.some(t => state.selectedIds.has(t.id));
       document.getElementById("btn-select-shown").textContent =
         allShownSelected ? "Снять с показанных" : "Выбрать показанные";
       document.getElementById("btn-select-shown").disabled = filtered.length === 0;
@@ -2298,17 +2338,7 @@ HTML_TEMPLATE = r"""<!doctype html>
         showAddMessage("Заполните оба поля: терминоэлемент и значение.", true);
         return;
       }
-      const resp = await fetch("/api/terms", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ term: term, meaning: meaning })
-      });
-      const data = await resp.json();
-      if (!resp.ok) {
-        showAddMessage(data.error || "Ошибка добавления", true);
-        return;
-      }
-      ALL_TERMS = data.terms;
+      if (!(await addWords([{term, meaning}]))) return;
       renderDictionary(document.getElementById("dict-search").value);
       termEl.value = "";
       meaningEl.value = "";
@@ -2323,17 +2353,13 @@ HTML_TEMPLATE = r"""<!doctype html>
         showAddMessage("Вставьте хотя бы одну строку в формате «термин — значение».", true);
         return;
       }
-      const resp = await fetch("/api/terms", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ batch: raw })
-      });
-      const data = await resp.json();
-      if (!resp.ok) {
-        showAddMessage(data.error || "Не удалось распознать строки", true);
+      const {entries, invalid_lines} = parseWordList(raw);
+      if (!entries.length) {
+        showAddMessage('Не удалось распознать ни одной строки.', true);
         return;
       }
-      ALL_TERMS = data.terms;
+      if (!(await addWords(entries))) return;
+      const data = {invalid_lines, added_count: entries.length};
       renderDictionary(document.getElementById("dict-search").value);
       if (data.invalid_lines && data.invalid_lines.length > 0) {
         batchEl.value = data.invalid_lines.join("\n");
@@ -2360,14 +2386,7 @@ HTML_TEMPLATE = r"""<!doctype html>
       const delBtn = e.target.closest("button[data-del-id]");
       if (!delBtn) return;
       const termId = Number(delBtn.dataset.delId);
-      const resp = await fetch("/api/terms/" + termId, { method: "DELETE" });
-      if (resp.ok) {
-        const data = await resp.json();
-        ALL_TERMS = data.terms;
-        state.selectedIds.delete(termId);
-        saveSelectedSet(state.selectedIds);
-        renderDictionary(document.getElementById("dict-search").value);
-      }
+      await removeWords('terms', ALL_TERMS.filter(t => t.id === termId));
     });
 
     document.getElementById("btn-start").addEventListener("click", () => startRound());
@@ -2490,6 +2509,9 @@ HTML_TEMPLATE = r"""<!doctype html>
 
       const trainSelBtn = document.getElementById("btn-lex-train-selected");
       const clearBtn = document.getElementById("btn-lex-clear");
+      const deleteBtn = document.getElementById('btn-lex-delete');
+      deleteBtn.classList.toggle('hidden', !selCount);
+      deleteBtn.textContent = `Удалить выбранные (${selCount})`;
       if (selCount > 0) {
         trainSelBtn.textContent = "Тренировать выбранные (" + selCount + ") →";
         trainSelBtn.classList.remove("hidden");
@@ -2505,6 +2527,7 @@ HTML_TEMPLATE = r"""<!doctype html>
       const filtered = getLexFiltered();
       const allShown = filtered.length > 0 && filtered.every(i => lexState.selectedIds.has(i.id));
       document.getElementById("chk-lex-all").checked = allShown;
+      document.getElementById("chk-lex-all").indeterminate = !allShown && filtered.some(t => lexState.selectedIds.has(t.id));
       document.getElementById("btn-lex-select-shown").textContent = allShown ? "Снять с показанных" : "Выбрать показанные";
       document.getElementById("btn-lex-select-shown").disabled = filtered.length === 0;
 
@@ -2726,12 +2749,7 @@ HTML_TEMPLATE = r"""<!doctype html>
       const userAnswer = inp.value.trim();
       lexState.busy = true;
       try {
-        const resp = await fetch("/api/lexical/check", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ id: card.id, answer: userAnswer })
-        });
-        const data = await resp.json();
+        const data = {is_correct: gradeLexical(userAnswer, card.latin)};
         lexState.checked = true;
         inp.disabled = true;
         document.getElementById("btn-lex-submit").classList.add("hidden");
@@ -2785,9 +2803,43 @@ HTML_TEMPLATE = r"""<!doctype html>
       if (lexState.mistakes.length) startLexRound(lexState.mistakes.map(m => m.entry), "Работа над ошибками", true);
     });
 
+    async function removeWords(group, entries) {
+      if (!entries.length || !confirm(`Удалить слов с этого устройства: ${entries.length}?`)) return;
+      try { await library.remove(group, entries); await refreshWords(); }
+      catch { storageWarning(); return; }
+      const current = group === 'terms' ? state : lexState;
+      for (const entry of entries) {
+        current.selectedIds.delete(entry.id);
+        delete current.progress[entry.id];
+      }
+      current.deck = [];
+      try {
+        localStorage.setItem(group === 'terms' ? SELECTED_KEY : LEX_SEL_KEY, JSON.stringify([...current.selectedIds]));
+        localStorage.setItem(group === 'terms' ? PROGRESS_KEY : LEX_PROG_KEY, JSON.stringify(current.progress));
+      } catch { storageWarning(); }
+      if (group === 'terms') renderDictionary(document.getElementById('dict-search').value);
+      else renderLexList();
+    }
+    document.getElementById('btn-delete-selected').onclick = () => removeWords('terms', getSelectedTerms());
+    for (const group of ['terms', 'lex']) {
+      document.getElementById('restore-' + group).onclick = async () => {
+        try {
+          await library.restore(group, group === 'terms' ? seed : lexSeed);
+          await refreshWords();
+          if (group === 'terms') renderDictionary(document.getElementById('dict-search').value);
+          else renderLexList();
+        } catch { storageWarning(); }
+      };
+    }
+    document.getElementById('btn-lex-delete').onclick = () => removeWords('lex', LEXICAL_TERMS.filter(t => lexState.selectedIds.has(t.id)));
     updatePromptPreview();
     syncAllCounts();
     syncLexCounts();
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {
+      const el = document.getElementById('storage-status');
+      el.classList.remove('hidden'); el.append(' Не удалось включить автономный запуск.');
+    });
+    })();
   </script>
 </body>
 </html>
@@ -2800,9 +2852,16 @@ def index():
     return render_template_string(
         HTML_TEMPLATE,
         total_terms=len(all_terms),
-        terms_json=json.dumps(all_terms, ensure_ascii=False),
-        lexical_terms_json=json.dumps(LEXICAL_TERMS, ensure_ascii=False),
+        terms=all_terms,
+        lexical_terms=LEXICAL_TERMS,
     )
+
+
+@app.get('/sw.js')
+def service_worker():
+    response = app.send_static_file('sw.js')
+    response.headers['Cache-Control'] = 'no-cache'
+    return response
 
 
 @app.route("/api/terms", methods=["GET", "POST"])
